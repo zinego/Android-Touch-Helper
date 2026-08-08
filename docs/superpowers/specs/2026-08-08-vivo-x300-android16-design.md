@@ -51,7 +51,7 @@ A single `RecoveryCoordinator` owns accessibility-state inspection and repair. I
 - enabled but disconnected or crashed;
 - missing `WRITE_SECURE_SETTINGS` authorization.
 
-Recovery never overrides an explicit user disable action. When protection remains enabled and the service is inconsistent, the coordinator uses `WRITE_SECURE_SETTINGS` to preserve other enabled accessibility components, add only this app's component when missing, set the global accessibility flag, and request a fresh system bind. Writes are idempotent and followed by state verification.
+Recovery never overrides an explicit user disable action. A missing app component is treated as an explicit disable and is never restored automatically. For the observed Vivo `single-cleaner` failure—this app's component remains listed while the global accessibility flag changes to `0`—the coordinator uses `WRITE_SECURE_SETTINGS` only to set the global flag back to `1` and request a fresh system bind. It never writes the enabled-component list, so other accessibility services are preserved by construction. Writes are idempotent and followed by state verification.
 
 ### Recovery triggers
 
